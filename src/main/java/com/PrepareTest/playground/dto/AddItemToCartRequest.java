@@ -5,8 +5,6 @@ import lombok.Data;
 
 @Data
 public class AddItemToCartRequest {
-
     @NotNull
     private Long productId;
-
 }

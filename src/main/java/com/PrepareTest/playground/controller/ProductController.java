@@ -21,7 +21,6 @@ public class ProductController {
     private final ProductMapper productMapper;
     private final CategoryRepository categoryRepository;
 
-
     @GetMapping
     public List<ProductDto> getAllProducts(
             @RequestParam(name = "categoryId", required = false) Byte categoryId
@@ -38,7 +37,8 @@ public class ProductController {
     @PostMapping
     public ResponseEntity<ProductDto> createProduct(
             @RequestBody ProductDto productDto,
-            UriComponentsBuilder uriBuilder) {
+            UriComponentsBuilder uriBuilder
+    ) {
         var category = categoryRepository.findById(productDto.getCategoryId()).orElse(null);
         if (category == null) {
             return ResponseEntity.badRequest().build();
@@ -61,16 +61,16 @@ public class ProductController {
         var category = categoryRepository.findById(productDto.getCategoryId()
         ).orElse(null);
 
-        if(category == null) {
+        if (category == null) {
             return ResponseEntity.badRequest().build();
         }
         var product = productRepository.findById(id).orElse(null);
 
-        if(product == null) {
+        if (product == null) {
             return ResponseEntity.notFound().build();
         }
 
-        productMapper.update(productDto,product);
+        productMapper.update(productDto, product);
         product.setCategory(category);
         productRepository.save(product);
         productDto.setId(product.getId());
@@ -82,7 +82,7 @@ public class ProductController {
     public ResponseEntity<Void> deleteProduct(@PathVariable Long id) {
         var product = productRepository.findById(id).orElse(null);
 
-        if(product == null) {
+        if (product == null) {
             return ResponseEntity.notFound().build();
         }
 

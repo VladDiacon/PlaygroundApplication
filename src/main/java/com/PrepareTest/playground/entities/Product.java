@@ -1,7 +1,6 @@
 package com.PrepareTest.playground.entities;
 
 import jakarta.persistence.*;
-import jdk.jfr.Description;
 import lombok.*;
 
 import java.math.BigDecimal;
@@ -31,6 +30,4 @@ public class Product {
 
     @JoinColumn(name = "description")
     private String description;
-
-
 }

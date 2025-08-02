@@ -12,7 +12,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-
 @Entity
 @Data
 @NoArgsConstructor
@@ -20,10 +19,10 @@ import java.util.Set;
 @Builder
 @Table(name = "users")
 public class User {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
 
     @Column(nullable = false, name = "name")
     private String name;
@@ -41,6 +40,7 @@ public class User {
     @OneToMany(mappedBy = "user", cascade = {CascadeType.PERSIST, CascadeType.REMOVE})
     @Builder.Default
     private List<Address> addresses = new ArrayList<>();
+
     @ManyToMany
     @JoinTable(
             name = "user_tags",
@@ -49,6 +49,7 @@ public class User {
     )
     @Builder.Default
     private Set<Tag> tags = new HashSet<>();
+
     @ManyToMany
     @JoinTable(
             name = "wishlist",
@@ -62,7 +63,6 @@ public class User {
     public void addAddress(Address address) {
         addresses.add(address);
         address.setUser(this);
-
     }
 
     public void removeAddress(Address address) {
@@ -75,17 +75,6 @@ public class User {
         tags.add(tag);
         tag.getUsers().add(this);
     }
-
-//    public void addFavoriteProduct(Product product) { favoriteProducts.add(product)
-//
-//        @Override
-//                public String toString() {
-//            return getClass().getSimpleName() + "(" +
-//                    "id = " + id + ", " +
-//                    "name = " + name + ", " +
-//                    "password = " + password + ", " +
-//                    "email = " + email + ")";
-//        }
-    }
+}
 
 

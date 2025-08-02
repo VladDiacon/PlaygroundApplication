@@ -12,6 +12,6 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
     List<Product> findByCategoryId(Byte categoryId);
 
     @EntityGraph(attributePaths = "category")
-   @Query("SELECT p From Product p")
+    @Query("SELECT p From Product p")
     List<Product> findAllWithCategory();
 }

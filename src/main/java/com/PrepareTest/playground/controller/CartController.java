@@ -26,9 +26,7 @@ import java.util.UUID;
 @Tag(name = "Carts")
 public class CartController {
 
-
     private final CartService cartService;
-
 
     @PostMapping
     public ResponseEntity<CartDto> createCart(
@@ -63,8 +61,11 @@ public class CartController {
             @PathVariable("productId") Long productId,
             @Valid @RequestBody UpdateCartItemRequest request
     ) {
-        return cartService.updateItem(cartId, productId, request.getQuantity());
-
+        return cartService.updateItem(
+                cartId,
+                productId,
+                request.getQuantity()
+        );
     }
 
     @DeleteMapping("/{cartId}/items/{productId}")
@@ -85,12 +86,14 @@ public class CartController {
 
     @ExceptionHandler(CartNotFoundException.class)
     public ResponseEntity<Map<String, String>> handleCartNotFound() {
-        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("error", "Cart not found."));
+        return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                .body(Map.of("error", "Cart not found."));
     }
 
     @ExceptionHandler(ProductNotFoundException.class)
     public ResponseEntity<Map<String, String>> handleProductNotFound() {
 
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of("error", "Product not found in the cart"));
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                .body(Map.of("error", "Product not found in the cart"));
     }
 }

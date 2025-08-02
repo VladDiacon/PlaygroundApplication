@@ -14,6 +14,7 @@ import java.time.LocalDate;
 @Setter
 @Table(name = "profiles")
 public class Profile {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id")
@@ -29,9 +30,8 @@ public class Profile {
     private Integer loyaltyPoints;
 
     @OneToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name ="id")
+    @JoinColumn(name = "id")
     @MapsId
     @ToString.Exclude
     private User user;
-
 }

@@ -14,11 +14,13 @@ import org.springframework.stereotype.Service;
 import java.util.UUID;
 
 @Service
-@AllArgsConstructor 
+@AllArgsConstructor
 public class CartService {
 
     private CartRepository cartRepository;
+
     private CartMapper cartMapper;
+
     private ProductRepository productRepository;
 
     public CartDto createCart() {
@@ -28,7 +30,7 @@ public class CartService {
         return cartMapper.toDto(cart);
     }
 
-    public CartItemDto addToCart(UUID cartId, Long productId){
+    public CartItemDto addToCart(UUID cartId, Long productId) {
         var cart = cartRepository.getCartWithItems(cartId).orElse(null);
         if (cart == null) {
             throw new CartNotFoundException();
@@ -43,7 +45,7 @@ public class CartService {
 
         cartRepository.save(cart);
 
-       return cartMapper.toDto(cartItem);
+        return cartMapper.toDto(cartItem);
     }
 
     public CartDto getCart(UUID cartId) {
@@ -51,17 +53,18 @@ public class CartService {
         if (cart == null) {
             throw new CartNotFoundException();
         }
+
         return cartMapper.toDto(cart);
     }
 
-    public CartItemDto updateItem (UUID cartId,Long productId, Integer quantity) {
+    public CartItemDto updateItem(UUID cartId, Long productId, Integer quantity) {
         var cart = cartRepository.getCartWithItems(cartId).orElse(null);
         if (cart == null) {
-           throw new CartNotFoundException();
+            throw new CartNotFoundException();
         }
         var cartItem = cart.getItem(productId);
         if (cartItem == null) {
-           throw new ProductNotFoundException();
+            throw new ProductNotFoundException();
         }
 
         cartItem.setQuantity(quantity);
@@ -70,7 +73,7 @@ public class CartService {
         return cartMapper.toDto(cartItem);
     }
 
-    public void removeItem (UUID cartId,Long productId) {
+    public void removeItem(UUID cartId, Long productId) {
         var cart = cartRepository.getCartWithItems(cartId).orElse(null);
         if (cart == null) {
             throw new CartNotFoundException();

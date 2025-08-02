@@ -22,24 +22,28 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     private final JwtService jwtService;
 
     @Override
-    protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
+    protected void doFilterInternal(
+            HttpServletRequest request,
+            HttpServletResponse response,
+            FilterChain filterChain
+    ) throws ServletException, IOException {
+
         var authHeader = request.getHeader("Authorization");
-        if(authHeader == null || !authHeader.startsWith("Bearer ")) {
-            filterChain.doFilter(request,response);
+        if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+            filterChain.doFilter(request, response);
             return;
         }
 
         var token = authHeader.replace("Bearer ", "");
-        var jwt =  jwtService.parseToken(token);
-        if(jwt == null || jwt.isExpired()){
-            filterChain.doFilter(request,response);
+        var jwt = jwtService.parseToken(token);
+        if (jwt == null || jwt.isExpired()) {
+            filterChain.doFilter(request, response);
             return;
         }
 
-
         var authentication = new UsernamePasswordAuthenticationToken(
                 jwt.getUserId(),
-                    null,
+                null,
                 List.of(new SimpleGrantedAuthority("ROLE_" + jwt.getRole()))
 
         );
@@ -49,6 +53,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
         SecurityContextHolder.getContext().setAuthentication(authentication);
 
-        filterChain.doFilter(request,response);
+        filterChain.doFilter(request, response);
     }
 }

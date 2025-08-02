@@ -9,8 +9,7 @@ import java.util.UUID;
 
 @Data
 public class CartDto {
-        private UUID id;
-        private List <CartItemDto> items =  new ArrayList<>();
-        private BigDecimal totalPrice = BigDecimal.ZERO;
-
+    private UUID id;
+    private List<CartItemDto> items = new ArrayList<>();
+    private BigDecimal totalPrice = BigDecimal.ZERO;
 }

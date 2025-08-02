@@ -8,7 +8,9 @@ import javax.crypto.SecretKey;
 import java.util.Date;
 
 public class Jwt {
+
     private final Claims claims;
+
     private final SecretKey secretKey;
 
     public Jwt(Claims claims, SecretKey secretKey) {
@@ -16,7 +18,7 @@ public class Jwt {
         this.secretKey = secretKey;
     }
 
-    public boolean isExpired(){
+    public boolean isExpired() {
         return claims.getExpiration().before(new Date());
 
     }
@@ -26,10 +28,10 @@ public class Jwt {
     }
 
     public Role getRole() {
-        return Role.valueOf(claims.get("role",String.class));
+        return Role.valueOf(claims.get("role", String.class));
     }
 
-    public String toString(){
-       return Jwts.builder().claims(claims).signWith(secretKey).compact();
+    public String toString() {
+        return Jwts.builder().claims(claims).signWith(secretKey).compact();
     }
 }

@@ -25,11 +25,9 @@ import java.util.Set;
 @RequiredArgsConstructor
 public class UserController {
 
-
     private final UserRepository userRepository;
     private final UserMapper userMapper;
-   private final PasswordEncoder passwordEncoder;
-
+    private final PasswordEncoder passwordEncoder;
 
     @GetMapping("/{id}")
     public ResponseEntity<UserDto> getUser(@PathVariable Long id) {
@@ -42,11 +40,11 @@ public class UserController {
 
     }
 
-
     @PostMapping
     public ResponseEntity<?> registerUser(
             @Valid @RequestBody RegisterUserRequest request,
-            UriComponentsBuilder uriBuilder) {
+            UriComponentsBuilder uriBuilder
+    ) {
         if (userRepository.existsByEmail(request.getEmail())) {
             return ResponseEntity.badRequest().body(
                     Map.of("email", "Email is already registered.")
@@ -59,17 +57,14 @@ public class UserController {
 
         var userDto = userMapper.toDto(user);
         var uri = uriBuilder.path("/users/{id}").buildAndExpand(userDto.getId()).toUri();
-        return ResponseEntity.created(uri).body(userDto);}
-
-
-
+        return ResponseEntity.created(uri).body(userDto);
+    }
 
     @GetMapping
     public Iterable<UserDto> findAllUsers(
             @RequestHeader(required = false, name = "x-auth-token") String authToken,
             @RequestParam(required = false, defaultValue = "", name = "sort") String sortBy
     ) {
-
         System.out.println(authToken);
         if (!Set.of("name", "email").contains(sortBy))
             sortBy = "name";
@@ -83,8 +78,8 @@ public class UserController {
     @PutMapping("/{id}")
     public ResponseEntity<UserDto> updateUser(
             @PathVariable(name = "id") Long id,
-            @RequestBody UpdateUserRequest request) {
-
+            @RequestBody UpdateUserRequest request
+    ) {
         var user = userRepository.findById(id).orElse(null);
         if (user == null) {
             return ResponseEntity.notFound().build();
@@ -93,7 +88,6 @@ public class UserController {
         userRepository.save(user);
 
         return ResponseEntity.ok(userMapper.toDto(user));
-
     }
 
     @DeleteMapping("/{id}")
@@ -124,9 +118,6 @@ public class UserController {
         userRepository.save(user);
 
         return ResponseEntity.noContent().build();
-
     }
-
-
 }
 

@@ -4,9 +4,9 @@ import com.PrepareTest.playground.dto.ChangePasswordRequest;
 import com.PrepareTest.playground.dto.RegisterUserRequest;
 import com.PrepareTest.playground.dto.UpdateUserRequest;
 import com.PrepareTest.playground.dto.UserDto;
-import com.PrepareTest.playground.entities.Role;
-import com.PrepareTest.playground.mappers.UserMapper;
-import com.PrepareTest.playground.repositories.UserRepository;
+import com.PrepareTest.playground.entity.Role;
+import com.PrepareTest.playground.mapper.UserMapper;
+import com.PrepareTest.playground.repository.UserRepository;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Sort;
@@ -18,7 +18,6 @@ import org.springframework.web.util.UriComponentsBuilder;
 
 import java.util.Map;
 import java.util.Set;
-
 
 @RestController
 @RequestMapping("/users")

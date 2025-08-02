@@ -1,10 +1,10 @@
 package com.PrepareTest.playground.controller;
 
 import com.PrepareTest.playground.dto.ProductDto;
-import com.PrepareTest.playground.entities.Product;
-import com.PrepareTest.playground.mappers.ProductMapper;
-import com.PrepareTest.playground.repositories.CategoryRepository;
-import com.PrepareTest.playground.repositories.ProductRepository;
+import com.PrepareTest.playground.entity.Product;
+import com.PrepareTest.playground.mapper.ProductMapper;
+import com.PrepareTest.playground.repository.CategoryRepository;
+import com.PrepareTest.playground.repository.ProductRepository;
 import lombok.AllArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

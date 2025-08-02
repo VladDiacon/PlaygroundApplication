@@ -1,6 +1,6 @@
 package com.PrepareTest.playground.filters;
 
-import com.PrepareTest.playground.services.JwtService;
+import com.PrepareTest.playground.service.JwtService;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;

@@ -1,6 +1,6 @@
 package com.PrepareTest.playground.config;
 
-import com.PrepareTest.playground.entities.Role;
+import com.PrepareTest.playground.entity.Role;
 import com.PrepareTest.playground.filters.JwtAuthenticationFilter;
 import lombok.AllArgsConstructor;
 import org.springframework.context.annotation.Bean;

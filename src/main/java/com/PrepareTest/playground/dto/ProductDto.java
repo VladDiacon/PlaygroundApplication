@@ -1,0 +1,22 @@
+package com.PrepareTest.playground.dto;
+
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.Setter;
+
+import java.math.BigDecimal;
+
+
+@Getter
+@AllArgsConstructor
+@Setter
+public class ProductDto {
+
+    private Long id;
+    private String name;
+    private BigDecimal price;
+    private String description;
+    private Byte categoryId;
+
+
+}
